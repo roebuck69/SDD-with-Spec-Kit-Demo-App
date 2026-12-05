@@ -41,7 +41,6 @@ The same request can be made with Postman or any HTTP client without credentials
 mvn verify
 ```
 
-The build MUST execute the Rest Assured HTTP integration test, which verifies HTTP 200 and
-the exact `{"status":"UP"}` response. If the implementation deliberately separates
-integration tests into a Failsafe `*IT` suite, use the configured equivalent lifecycle and
-update this guide accordingly; the minimal plan uses Surefire and needs no Failsafe plugin.
+The build MUST execute `HealthControllerIT` through Maven Failsafe during `mvn verify`.
+The test verifies HTTP 200 and the exact `{"status":"UP"}` response.
+

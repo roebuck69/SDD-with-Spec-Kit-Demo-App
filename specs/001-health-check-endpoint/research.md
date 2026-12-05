@@ -1,22 +1,21 @@
 ﻿# Research: Custom Health-Check Endpoint
 
-## Decision: Use an in-process Spring Boot HTTP integration test under Surefire
+## Decision: Use an in-process Spring Boot HTTP integration test under Failsafe
 
 **Decision**: Use `@SpringBootTest(webEnvironment = RANDOM_PORT)` and issue the request
-with Rest Assured using the injected random port. Keep the test in the normal test source
-set with a `*Test` or `*Tests` name so Maven Surefire executes it during `test`, which is
-included by `mvn verify`.
+with Rest Assured using the injected random port. Name the test `HealthControllerIT` in the normal test source set and configure Maven
+Failsafe to execute its `integration-test` and `verify` goals.
 
 **Rationale**: This starts the application in the test JVM, exercises a real HTTP request,
-avoids fixed-port conflicts, and requires no process orchestration or readiness polling. It
-satisfies the Rest Assured and `mvn verify` requirements with the fewest moving parts.
+avoids fixed-port conflicts, and requires no process orchestration or readiness polling. It satisfies the Rest Assured and `mvn verify` requirements while making the integration
+test boundary explicit.
 
 **Alternatives considered**:
 
 - Maven Failsafe with a packaged application and `spring-boot:start`/`stop`: rejected for
   this minimal endpoint because it adds lifecycle, readiness, port, and shutdown complexity.
-- Failsafe with an in-process `*IT` test: valid if the project later separates unit and
-  integration suites, but unnecessary when Surefire already runs the test during `verify`.
+- Surefire with a `*Test` class: rejected because the requested test is explicitly an
+  integration test and the `*IT` naming convention makes its lifecycle unambiguous.
 - MockMvc or Rest Assured MockMvc: rejected because the requirement is an HTTP integration
   test, not only a mocked web-layer test.
 - Testcontainers or WireMock: rejected because the endpoint has no persistence or external
@@ -39,15 +38,18 @@ used for this plan; compilation and verification remain the implementation gate.
 - An unversioned Rest Assured dependency: rejected because reproducible dependency versions
   are required.
 
-## Decision: Do not add Maven Failsafe
+## Decision: Add Maven Failsafe for the `*IT` test
 
-**Decision**: Do not add Failsafe in the initial implementation. The test will use Surefire's
-standard test phase and therefore execute as part of `mvn verify`.
+**Decision**: Add the Maven Failsafe plugin to `pom.xml` with explicit `integration-test` and
+`verify` goal bindings. Use its standard `*IT` discovery for `HealthControllerIT`.
 
-**Rationale**: Failsafe is only required if integration tests are intentionally separated into
-an `integration-test`/`verify` lifecycle with `*IT` naming or packaged-application testing.
-Adding it now would violate the minimal-solution constraint without increasing coverage.
+**Rationale**: The user selected the `*IT` naming convention, and Failsafe makes the
+integration-test lifecycle explicit while ensuring the test runs under `mvn verify`. The
+Spring Boot context still starts in-process on a random port, so no packaged process,
+readiness polling, or fixed port is required.
 
-**Fallback**: If implementation uses `*IT` naming or verification proves the selected test is
-not executed by `verify`, add Maven Failsafe with explicit `integration-test` and `verify`
-goal bindings and update the tasks accordingly.
+**Alternative considered**:
+
+- Surefire with a `*Test` class: rejected because it would not preserve the requested `IT`
+  naming convention or the explicit integration-test lifecycle.
+
