@@ -19,7 +19,7 @@ validated independently.
 
 **Purpose**: Add only the test dependency required by the planned HTTP integration test.
 
-- [ ] T001 Add the test-scoped `io.rest-assured:rest-assured:5.5.2` dependency to `pom.xml` without adding another Spring Boot test starter.
+- [X] T001 Add the test-scoped `io.rest-assured:rest-assured:5.5.6` dependency to `pom.xml` without adding another Spring Boot test starter. Pin Rest Assured's Groovy modules to 4.0.28 for compatibility with the Spring Boot 4 test classpath.
 
 ---
 
@@ -30,7 +30,7 @@ through the `integration-test` and `verify` phases.
 
 **⚠️ CRITICAL**: Complete this phase before user-story implementation.
 
-- [ ] T002 Add the Maven Failsafe plugin configuration to `pom.xml` with explicit `integration-test` and `verify` goal bindings so standard `*IT` discovery executes during `mvn verify`; use the Spring Boot-managed plugin version.
+- [X] T002 Add the Maven Failsafe plugin configuration to `pom.xml` with explicit `integration-test` and `verify` goal bindings so standard `*IT` discovery executes during `mvn verify`; use the Spring Boot-managed plugin version.
 
 **Checkpoint**: Maven dependency and lifecycle decisions are ready for story implementation.
 
@@ -47,8 +47,8 @@ credentials.
 
 ### Implementation for User Story 1
 
-- [ ] T003 [US1] Create `HealthController` as a plain `@RestController` in `src/main/java/com/buckr/sdddemoapp/HealthController.java` with a GET mapping for `/health` that returns the exact contract in `specs/001-health-check-endpoint/contracts/health.md` and no persistence, Actuator, authentication, or external-service dependency.
-- [ ] T004 [US1] Validate the running endpoint manually using the commands and expected response in `specs/001-health-check-endpoint/quickstart.md`, confirming HTTP 200, exact `{"status":"UP"}`, and unauthenticated access.
+- [X] T003 [US1] Create `HealthController` as a plain `@RestController` in `src/main/java/com/buckr/sdddemoapp/HealthController.java` with a GET mapping for `/health` that returns the exact contract in `specs/001-health-check-endpoint/contracts/health.md` and no persistence, Actuator, authentication, or external-service dependency.
+- [X] T004 [US1] Validate the running endpoint manually using the commands and expected response in `specs/001-health-check-endpoint/quickstart.md`, confirming HTTP 200, exact `{"status":"UP"}`, and unauthenticated access.
 
 **Checkpoint**: User Story 1 is independently usable and demonstrable as the MVP.
 
@@ -64,11 +64,11 @@ runs it.
 
 ### Tests for User Story 2
 
-- [ ] T005 [US2] Create `HealthControllerIT` in `src/test/java/com/buckr/sdddemoapp/HealthControllerIT.java` using `@SpringBootTest(webEnvironment = RANDOM_PORT)` and Rest Assured against the injected random port; assert HTTP 200 and the exact `{"status":"UP"}` response, citing `data-model.md` `Response value.status` and `contracts/health.md`.
+- [X] T005 [US2] Create `HealthControllerIT` in `src/test/java/com/buckr/sdddemoapp/HealthControllerIT.java` using `@SpringBootTest(webEnvironment = RANDOM_PORT)` and Rest Assured against the injected random port; assert HTTP 200 and the exact `{"status":"UP"}` response, citing `data-model.md` `Response value.status` and `contracts/health.md`.
 
 ### Implementation for User Story 2
 
-- [ ] T006 [US2] Run `mvn verify` and confirm `HealthControllerIT` is discovered and executed by Maven Failsafe during `integration-test` and `verify`, then rerun verification if needed.
+- [X] T006 [US2] Run `mvn verify` and confirm `HealthControllerIT` is discovered and executed by Maven Failsafe during `integration-test` and `verify`, then rerun verification if needed.
 
 **Checkpoint**: User Stories 1 and 2 are both independently validated, with automated HTTP
 coverage enforced by the verification build.
@@ -79,8 +79,8 @@ coverage enforced by the verification build.
 
 **Purpose**: Complete final validation without expanding the feature scope.
 
-- [ ] T007 [P] Run the complete validation scenarios in `specs/001-health-check-endpoint/quickstart.md` and record any command or expected-output corrections in that file.
-- [ ] T008 Review the final diff for constitution compliance: existing package structure,
+- [X] T007 [P] Run the complete validation scenarios in `specs/001-health-check-endpoint/quickstart.md` and record any command or expected-output corrections in that file.
+- [X] T008 Review the final diff for constitution compliance: existing package structure,
 plain controller, no persistence, no external integration, no Actuator, no credentials,
 and the required Failsafe configuration in `pom.xml`.
 

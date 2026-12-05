@@ -23,12 +23,12 @@ test boundary explicit.
 
 ## Decision: Add Rest Assured as an explicit test dependency
 
-**Decision**: Add `io.rest-assured:rest-assured:5.5.2` with test scope. Do not add a second
+**Decision**: Add `io.rest-assured:rest-assured:5.5.6` with test scope. Do not add a second
 Spring Boot test starter.
 
 **Rationale**: The repository's existing Web MVC test starter supplies the Spring test
 framework and JUnit support. Rest Assured is not managed by the Spring Boot dependency BOM,
-so the version must be explicit. Maven Central reports 5.5.2 as the current artifact version
+so the version must be explicit. Maven Central reports 5.5.6 as the selected artifact version
 used for this plan; compilation and verification remain the implementation gate.
 
 **Alternatives considered**:

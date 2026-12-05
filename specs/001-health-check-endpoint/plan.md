@@ -18,7 +18,7 @@ orchestration is needed.
 **Language/Version**: Java 17
 
 **Primary Dependencies**: Spring Boot 4.2.0 Web MVC; Spring Boot Web MVC test starter;
-Rest Assured 5.5.2 as an explicit test dependency; Maven Failsafe using the Spring
+Rest Assured 5.5.6 as an explicit test dependency; Maven Failsafe using the Spring
 Boot-managed plugin version
 
 **Storage**: N/A; the endpoint has no persistence
