@@ -690,3 +690,39 @@ For a first end-to-end run focused on learning the workflow, this is exactly the
 
 Would you like suggestions for a good second feature to try, or are you happy to pause here and explore on your own?
 
+I think I've done enough for today and I want to push this up to github and do something not work related for the rest of the evening. But I did omit to request that my tests used Allure to format and present the test results. Now wanting to implement that retrospectively, would i just use copilot cli as normal, or would I edit the spec or add it to the constitution or something else entirely
+
+For a retrospective change like “add Allure reporting,” the cleanest Spec Kit approach is to treat it as a small new feature (or an amendment to the existing one) rather than a drive-by edit.
+
+### Recommended options (best first)
+
+1. **New small feature (preferred)**  
+   ```text
+   /speckit-specify
+   Add Allure reporting for the integration tests so that `mvn verify` produces an Allure report.
+   - Rest Assured tests should be visible in the Allure report
+   - Report should be generated as part of the verify lifecycle (or a simple follow-up goal)
+   - Keep the change minimal
+   ```
+   Then run the normal clarify → plan → tasks → implement flow.  
+   This keeps the original health-check spec intact and gives you a clear, reviewable artifact for the Allure addition.
+
+2. **Amend the existing feature**  
+   Edit `specs/001-…/spec.md` (and plan/tasks if needed) to add the Allure requirement, then re-run `/speckit-tasks` and `/speckit-implement` (or just implement).  
+   Works, but mixes two concerns in one feature directory.
+
+3. **Just tell Copilot CLI**  
+   You *can* simply say “add Allure to the tests and Maven build,” and it will probably do it.  
+   That is the fastest for a solo evening, but it bypasses the spec-driven traceability you just practiced.
+
+### Constitution?
+Only add Allure to the constitution if you want **every future feature** to produce Allure reports. For a one-off (or even a project-wide but non-mandatory) reporting improvement, keep it out of the constitution.
+
+### Practical suggestion for tonight
+Since you want to push and stop:
+- Either quickly run the new-feature specify/plan/implement path, **or**
+- just let Copilot add Allure directly, commit, and push.
+
+Both are fine; the first stays truer to the SDD habit you are building.
+
+Enjoy the rest of your evening — you got a full working loop out of Spec Kit today.

@@ -142,4 +142,8 @@ endpoint.
 - Failsafe is required for the selected `*IT` naming and must be bound to `integration-test`
   and `verify` so `mvn verify` executes the integration test.
 
+## Phase 6: Convergence
+
+- [ ] T009 [US2] Extend `HealthControllerIT` with a Rest Assured test proving that an unsupported HTTP method such as POST to `/health` does not return the successful GET response, per FR-007 and the unsupported-method edge case (partial).
+
 
